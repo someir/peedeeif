@@ -1,0 +1,30 @@
+# peedeeif: Decisions and Risks
+
+## Locked decisions
+1. GitHub repo access through a GitHub App. Login through Supabase GitHub auth (exact setup decided in Stage 3).
+2. Compression is done in the browser with quality presets (method proven in Stage 6).
+3. Signing is visual only in v1.
+4. Next.js 15 App Router with `middleware.ts`, exact-pinned versions.
+5. Package manager: npm. `package-lock.json` is committed.
+6. PDF bytes never pass through API routes or Server Actions.
+7. Tools work without login. Dashboard and GitHub features need login.
+8. Tests: Vitest from Stage 1. Access tests from Stage 2.
+9. Original name, copy and visuals. No copying other PDF sites.
+10. Environment: Windows 10, Git Bash, Node 24, npm 11. Repo root `D:\peedeeif\github`. Dev port 3100.
+11. All text files use LF line endings.
+12. Cursor runs in an isolated profile, local agent only, no cloud agents on this project.
+13. License: MIT. Product name: peedeeif.
+
+## Open decisions
+See the end of `02-TRD.md`.
+
+## Risks
+| Risk | Likelihood | Impact | Response |
+|---|---|---|---|
+| GitHub token handling done wrong | Medium | High | Early spike in Stage 3, encrypted storage, tests, owner checks dev tools |
+| Compression yields poor results or unselectable text | High | Medium | Spike in Stage 6, clear user messaging, offer original |
+| Large files exceed browser memory or serverless time | Medium | Medium | 50 MB limit, clear errors, test with large PDFs in Stage 5 and 7 |
+| Cursor cloud agent writes to the repo or mixes projects | Medium | Medium | Local agent only, rules, isolated profile, review diffs before committing |
+| Free plan limits (storage, backups, Vercel non-commercial) | Medium | Medium | Documented in TRD, upgrade before charging |
+| Secret leaked in chat or repo | Low | High | Never paste secrets, `.cursorignore`, secret scan before launch |
+| Node 24 vs hosting support | Low | Low | Confirm Vercel Node setting at first deploy, engines allows 20 to 24 |

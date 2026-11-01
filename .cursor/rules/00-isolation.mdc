@@ -1,0 +1,20 @@
+---
+description: Project isolation boundary
+alwaysApply: true
+---
+# Isolation boundary (highest priority)
+
+- This project is ONLY `D:\peedeeif\github` (Git Bash: /d/peedeeif/github),
+  GitHub: someir/peedeeif.
+- Never read, write, list, copy from, or `cd` into any directory outside this
+  repository. The only exception is a temp dir created with `mktemp -d`, and
+  only when a prompt explicitly asks for scaffolding. Delete only that exact
+  directory afterwards.
+- Never reference, reuse, or copy code, configs, keys, URLs, or names from any
+  other project on this machine. If something looks like it came from another
+  app, stop and report it.
+- Never use credentials from the shell environment that are not defined in
+  this repo's `.env.example`.
+- Before any task, run `bash scripts/verify-context.sh`. If it fails, stop and
+  report. Do not continue.
+- Never run `git commit`, `git push`, or change `git remote`.

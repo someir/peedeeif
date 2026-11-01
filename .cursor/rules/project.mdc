@@ -1,0 +1,28 @@
+---
+description: peedeeif project rules
+alwaysApply: true
+---
+# peedeeif: standing rules
+
+- Environment: Windows 10, Git Bash, Node 24.x, npm 11.x. Run shell commands
+  with bash syntax only (no PowerShell-only or cmd-only syntax). If
+  `echo $BASH_VERSION` is empty, stop and ask the user to switch the terminal
+  to Git Bash.
+- Stack: Next.js 15 (App Router), TypeScript (strict), Tailwind, shadcn/ui,
+  lucide-react, Supabase (Postgres, Auth, Storage), pdf-lib, pdfjs-dist,
+  @octokit/rest. Package manager: npm only. Never use pnpm or yarn.
+- Never run global installs (`npm i -g`). Use npx for one-off tools.
+- No `any`, no `@ts-ignore`, no `@ts-expect-error` without a written reason.
+- Structural PDF work (merge/split/render/sign) runs in the browser.
+- PDF bytes never pass through API routes or Server Actions (Vercel body
+  limits). Use Supabase signed URLs; servers handle storage paths only.
+- Secrets only via environment variables. Never hardcode. Never log secrets.
+  Never expose service-role keys or GitHub tokens to the client.
+- Every table has RLS enabled. Storage paths follow `{user_id}/...`.
+- Validate all external input with zod.
+- Source code must not contain hardcoded Windows paths. Use forward slashes
+  and `path.join`.
+- All text files use LF line endings.
+- Do not run `git commit` or `git push`. The orchestrator handles Git.
+- Do only the current phase's scope. Do not build ahead.
+- After changes, run: npm run typecheck && npm run lint && npm test && npm run build

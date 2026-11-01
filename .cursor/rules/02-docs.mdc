@@ -1,0 +1,14 @@
+---
+description: Documents are the source of truth
+alwaysApply: true
+---
+# Source of truth
+
+Before any stage, read these files in `docs/`: 01-PRD.md, 02-TRD.md,
+05-DATA-AND-ACCESS.md, 07-SECURITY-PRIVACY.md, 08-WORKING-AGREEMENT.md,
+09-RISKS-DECISIONS.md. Read 03-APP-FLOW.md and 04-DESIGN-BRIEF.md when building
+screens.
+
+- Features not in 01-PRD.md are out of scope. Do not add them.
+- If a request conflicts with the documents, stop and ask.
+- Stage prompts live in `docs/prompts/`. Execute only the stage you are told to.

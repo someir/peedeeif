@@ -1,0 +1,18 @@
+---
+description: Shell execution rule (supersedes the shell bullet in project.mdc)
+alwaysApply: true
+---
+# Shell execution
+
+All commands must ultimately run in Git Bash, but the launching shell may be
+PowerShell. This rule supersedes any instruction to STOP when BASH_VERSION is
+empty.
+
+- If `echo $BASH_VERSION` prints a version, run bash commands normally.
+- Otherwise the shell is PowerShell. Wrap EVERY command like this:
+  & "C:\Program Files\Git\bin\bash.exe" -lc 'cd /d/peedeeif/github && <command>'
+- For commands containing single quotes or multiple lines, write them to
+  `scripts/tmp-step.sh` with your file tools, run that file through the same
+  wrapper, then delete it.
+- Never use WSL. In PowerShell, a bare `bash` resolves to WSL, which is wrong.
+- Always operate in /d/peedeeif/github. Never in a nested subfolder.
