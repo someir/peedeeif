@@ -53,11 +53,11 @@ Finished: Sun Nov 1 16:33:05 CST 2026
 - [x] PDF to text. Sun Nov 1 16:33:05 CST 2026
 
 ## P5 Compress
-Started:
-Finished:
+Started: Sun Nov 1 16:33:05 CST 2026
+Finished: Sun Nov 1 16:41:25 CST 2026
 
-- [ ] Spike recorded in docs/09.
-- [ ] Keep text and Smaller modes. Never return a larger file.
+- [x] Spike recorded in docs/09. Sun Nov 1 16:41:25 CST 2026
+- [x] Keep text and Smaller modes. Never return a larger file. Sun Nov 1 16:41:25 CST 2026
 
 ## P6 Sign
 Started:

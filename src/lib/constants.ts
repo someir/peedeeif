@@ -244,7 +244,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Shrink a PDF and compare the size before and after.",
     href: "/tools/compress",
     group: "optimize",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add one PDF.",
       "Choose Keep text or Smaller.",

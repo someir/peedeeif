@@ -24,6 +24,7 @@ See the end of `02-TRD.md`.
 - A-003: Page previews use pdfjs on the main thread (`disableWorkerRendering`) and a worker script resolved from the pdfjs package. If preview drawing fails, the page grid still lists page numbers and the tool still runs.
 - A-004: A watermark image must be PNG or JPG, because those embed directly. Other image types get a plain refusal. Text that Helvetica cannot draw is rendered to a canvas PNG in the browser and embedded.
 - A-005: PDF to image refuses a canvas edge over 4096 pixels or over 16 million pixels. JPG and PNG stay direct embeds; WebP, GIF and BMP are drawn to PNG in the browser. Node tests load the legacy pdfjs build because the browser build does not run there. Standard fonts are served from /standard_fonts/ so text extraction can read Helvetica.
+- A-006: Compression spike. Keep text copies the pages into a new PDF with object streams and drops the info dictionary. That preserves selectable text. Smaller redraws each page as a JPEG with an in-repo encoder, because no image package is on the allow-list and jsdom has no canvas. The unit test feeds the fixture pixels in directly. A result that is not smaller is replaced with the original and the message "This file is already well compressed."
 
 ## Dev-tooling audit
 Recorded at the start of the unattended run: 19 advisories, all dev tooling. Re-check in P11.
