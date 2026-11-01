@@ -23,6 +23,7 @@ See the end of `02-TRD.md`.
 - A-002: Page thumbnails are image URLs passed into PageGrid. pdfjs draws those URLs when the page tools land, so the grid stays testable without a browser canvas.
 - A-003: Page previews use pdfjs on the main thread (`disableWorkerRendering`) and a worker script resolved from the pdfjs package. If preview drawing fails, the page grid still lists page numbers and the tool still runs.
 - A-004: A watermark image must be PNG or JPG, because those embed directly. Other image types get a plain refusal. Text that Helvetica cannot draw is rendered to a canvas PNG in the browser and embedded.
+- A-005: PDF to image refuses a canvas edge over 4096 pixels or over 16 million pixels. JPG and PNG stay direct embeds; WebP, GIF and BMP are drawn to PNG in the browser. Node tests load the legacy pdfjs build because the browser build does not run there. Standard fonts are served from /standard_fonts/ so text extraction can read Helvetica.
 
 ## Dev-tooling audit
 Recorded at the start of the unattended run: 19 advisories, all dev tooling. Re-check in P11.

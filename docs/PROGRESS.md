@@ -45,12 +45,12 @@ Finished: Sun Nov 1 16:20:53 CST 2026
 - [x] Remove metadata, with a re-read assertion. Sun Nov 1 16:20:53 CST 2026
 
 ## P4 Conversions
-Started:
-Finished:
+Started: Sun Nov 1 16:20:53 CST 2026
+Finished: Sun Nov 1 16:33:05 CST 2026
 
-- [ ] Image to PDF.
-- [ ] PDF to image.
-- [ ] PDF to text.
+- [x] Image to PDF. Sun Nov 1 16:33:05 CST 2026
+- [x] PDF to image. Sun Nov 1 16:33:05 CST 2026
+- [x] PDF to text. Sun Nov 1 16:33:05 CST 2026
 
 ## P5 Compress
 Started:

@@ -16,3 +16,9 @@ export function outputName(original: string, action: string): string {
   const actionName = suffix.length > 0 ? suffix : "download";
   return `${base}-${actionName}.pdf`;
 }
+
+export function downloadName(original: string, action: string, extension: string): string {
+  const pdfName = outputName(original, action);
+  const ext = extension.toLowerCase().replace(/[^a-z0-9]/g, "");
+  return pdfName.replace(/\.pdf$/i, `.${ext.length > 0 ? ext : "bin"}`);
+}

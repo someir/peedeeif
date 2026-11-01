@@ -190,7 +190,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Turn JPG, PNG, WebP, GIF or BMP pictures into one PDF.",
     href: "/tools/image-to-pdf",
     group: "convert",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add one or more images.",
       "Choose the page size, orientation, margin and order.",
@@ -208,7 +208,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Save pages as PNG or JPG images.",
     href: "/tools/pdf-to-image",
     group: "convert",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add one PDF.",
       "Choose PNG or JPG, a scale from 1x to 3x, and the pages.",
@@ -226,7 +226,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Copy the text out of a PDF, page by page.",
     href: "/tools/pdf-to-text",
     group: "convert",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add one PDF.",
       "Choose whether to mark each page.",
