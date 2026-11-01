@@ -149,6 +149,7 @@ export function SplitWorkspace() {
           onDownload={() => downloadBytes(result.bytes, result.name, result.mime)}
           onSave={() => void saveToAccount(result.name, result.bytes)}
           onCommit={() => notify("Sign in to commit this file. Committing uploads it, and only after you confirm.")}
+          fileBytes={result.bytes}
         />
       ) : null}
     </div>

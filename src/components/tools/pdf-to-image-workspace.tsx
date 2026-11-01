@@ -145,6 +145,7 @@ export function PdfToImageWorkspace() {
           onDownload={() => downloadBytes(result.bytes, result.name, result.mime)}
           onSave={() => void saveToAccount(result.name, result.bytes)}
           onCommit={askToCommit}
+          fileBytes={result.bytes}
         />
       ) : null}
     </div>

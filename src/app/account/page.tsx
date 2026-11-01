@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { DeleteDataButton } from "@/components/account/delete-data-button";
+import { RepoPanel } from "@/components/account/repo-panel";
 import { demoGitHub } from "@/server/providers/demo/github";
 import { localDataRoot } from "@/server/providers/demo/json-store";
 
@@ -22,7 +23,7 @@ export default async function AccountPage() {
       <section className="flex flex-col gap-2">
         <h2 className="text-lg font-semibold">Connected repositories</h2>
         {repos.length === 0 ? (
-          <p className="text-sm text-muted-foreground">No repositories yet. A commit from a tool creates one on this computer.</p>
+          <p className="text-sm text-muted-foreground">No repositories yet. Connect one below, then commit from a tool.</p>
         ) : (
           <ul className="flex flex-col gap-1 text-sm">
             {repos.map((repo) => (
@@ -33,6 +34,7 @@ export default async function AccountPage() {
           </ul>
         )}
       </section>
+      <RepoPanel repos={repos} />
       <DeleteDataButton />
       <p className="text-sm text-muted-foreground">This removes saved files and history on this computer after you confirm.</p>
     </main>

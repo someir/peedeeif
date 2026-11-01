@@ -42,10 +42,19 @@ export interface HistoryStore {
 
 export interface CommitResult {
   id: string;
+  conflict?: boolean;
+}
+
+export interface FileVersion {
+  id: string;
+  date: string;
+  message: string;
+  size: number;
 }
 
 export interface GitHubGateway {
   listRepos(userId: string): Promise<string[]>;
+  connectRepo(userId: string, repo: string): Promise<void>;
   commit(input: {
     userId: string;
     repo: string;
@@ -53,7 +62,11 @@ export interface GitHubGateway {
     filePath: string;
     message: string;
     bytes: Uint8Array;
+    overwrite: boolean;
   }): Promise<CommitResult>;
+  listFiles(userId: string, repo: string): Promise<string[]>;
+  readFile(userId: string, repo: string, filePath: string, commitId?: string): Promise<Uint8Array>;
+  versions(userId: string, repo: string, filePath: string): Promise<FileVersion[]>;
 }
 
 export interface UploadTicket {

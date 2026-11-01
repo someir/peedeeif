@@ -112,6 +112,7 @@ export function PdfToTextWorkspace() {
             onDownload={() => downloadBytes(bytes, downloadName(file.name, "pdf-to-text", "txt"), "text/plain")}
             onSave={() => void saveToAccount(downloadName(file.name, "pdf-to-text", "txt"), bytes)}
             onCommit={askToCommit}
+            fileBytes={bytes}
           />
         </>
       ) : null}

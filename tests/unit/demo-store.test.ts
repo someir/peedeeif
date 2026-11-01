@@ -19,7 +19,18 @@ describe("demo providers", () => {
   });
 
   afterEach(async () => {
-    await rm(root, { recursive: true, force: true });
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      try {
+        await rm(root, { recursive: true, force: true });
+        return;
+      } catch (error) {
+        const code = typeof error === "object" && error && "code" in error ? String(error.code) : "";
+        if (code !== "EBUSY" && code !== "EPERM") {
+          throw error;
+        }
+        await new Promise((resolve) => setTimeout(resolve, 200));
+      }
+    }
   });
 
   it("saves, renames, reads and deletes a document for the demo user", async () => {
@@ -45,6 +56,7 @@ describe("demo providers", () => {
     const entry = await history.add("demo-user", "commit", ["notes.pdf"], null);
     expect((await history.list("demo-user")).map((item) => item.id)).toEqual([entry.id]);
     const github = demoGitHub(root);
+    await github.connectRepo("demo-user", "notes");
     const result = await github.commit({
       userId: "demo-user",
       repo: "notes",
@@ -52,10 +64,27 @@ describe("demo providers", () => {
       filePath: "docs/notes.pdf",
       message: "Add notes",
       bytes: new Uint8Array([9, 9]),
+      overwrite: false,
     });
     expect(result.id).toMatch(/^[0-9a-f]{40}$/);
     expect(await github.listRepos("demo-user")).toEqual(["notes"]);
-  });
+    expect(await github.listFiles("demo-user", "notes")).toEqual(["docs/notes.pdf"]);
+    const again = await github.commit({
+      userId: "demo-user",
+      repo: "notes",
+      branch: "main",
+      filePath: "docs/notes.pdf",
+      message: "Replace notes",
+      bytes: new Uint8Array([4, 4]),
+      overwrite: false,
+    });
+    expect(again.conflict).toBe(true);
+    const versions = await github.versions("demo-user", "notes", "docs/notes.pdf");
+    expect(versions[0]?.id).toBe(result.id);
+    expect(new Uint8Array(await github.readFile("demo-user", "notes", "docs/notes.pdf", result.id))).toEqual(
+      new Uint8Array([9, 9]),
+    );
+  }, 20000);
 });
 
 describe("live providers", () => {
@@ -107,8 +136,20 @@ describe("live providers", () => {
       async listRepos() {
         return ["notes"];
       },
+      async connectRepo() {
+        return undefined;
+      },
       async putFile() {
         return { id: "abc123" };
+      },
+      async listFiles() {
+        return ["docs/notes.pdf"];
+      },
+      async readFile() {
+        return new Uint8Array([1]);
+      },
+      async versions() {
+        return [];
       },
     });
     expect(await gateway.listRepos("user-1")).toEqual(["notes"]);

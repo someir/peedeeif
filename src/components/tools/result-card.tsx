@@ -1,5 +1,6 @@
 "use client";
 
+import { CommitForm } from "@/components/tools/commit-form";
 import { formatSize } from "@/lib/files/format-size";
 
 export function ResultCard({
@@ -9,6 +10,7 @@ export function ResultCard({
   onDownload,
   onSave,
   onCommit,
+  fileBytes,
 }: {
   fileName: string;
   beforeBytes: number;
@@ -16,6 +18,7 @@ export function ResultCard({
   onDownload: () => void;
   onSave: () => void;
   onCommit: () => void;
+  fileBytes?: Uint8Array;
 }) {
   return (
     <section className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4" aria-label="Result">
@@ -38,13 +41,13 @@ export function ResultCard({
         >
           Save to my account
         </button>
-        <button
-          type="button"
-          className="min-h-11 rounded-md border border-border px-4 text-sm"
-          onClick={onCommit}
-        >
-          Commit to GitHub
-        </button>
+        {fileBytes ? (
+          <CommitForm name={fileName} bytes={fileBytes} />
+        ) : (
+          <button type="button" className="min-h-11 rounded-md border border-border px-4 text-sm" onClick={onCommit}>
+            Commit to GitHub
+          </button>
+        )}
       </div>
       <p className="text-sm">
         Save and Commit upload this file. You will be asked to confirm, and to sign in if you have not.

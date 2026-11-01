@@ -102,6 +102,7 @@ export function MergeWorkspace() {
           onDownload={() => downloadBytes(result.bytes, result.name, "application/pdf")}
           onSave={() => void saveToAccount(result.name, result.bytes)}
           onCommit={() => notify("Sign in to commit this file. Committing uploads it, and only after you confirm.")}
+          fileBytes={result.bytes}
         />
       ) : null}
     </div>

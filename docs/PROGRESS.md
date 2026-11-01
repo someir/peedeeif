@@ -86,14 +86,14 @@ Finished: Sun Nov 1 17:05:26 CST 2026
 - [x] Tests for guards, demo document store and dashboard. Sun Nov 1 17:05:26 CST 2026
 
 ## P9 GitHub commit, pull and versions
-Started:
-Finished:
+Started: Sun Nov 1 17:05:26 CST 2026
+Finished: Sun Nov 1 17:17:52 CST 2026
 
-- [ ] Commit flow.
-- [ ] Pull flow.
-- [ ] Version list, download and use-this-version.
-- [ ] Conflict handling and 50 MB limit.
-- [ ] Demo bare repos and mocked live gateway.
+- [x] Commit flow.
+- [x] Pull flow.
+- [x] Version list, download and use-this-version.
+- [x] Conflict handling and 50 MB limit.
+- [x] Demo bare repos and mocked live gateway.
 
 ## P10 Landing page and polish
 Started:
