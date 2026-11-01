@@ -82,7 +82,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Turn one page or every page left, right, or upside down.",
     href: "/tools/rotate",
     group: "organize",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add one PDF.",
       "Choose 90 degrees left, 90 degrees right, or 180.",
@@ -100,7 +100,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Remove the pages you do not want and download the rest.",
     href: "/tools/delete-pages",
     group: "organize",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add one PDF.",
       "Select pages on the grid, or type a range.",
@@ -118,7 +118,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Stamp a page number on each page, in the place and style you pick.",
     href: "/tools/page-numbers",
     group: "organize",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add one PDF.",
       "Choose the corner, the format, the start number and the size.",
@@ -154,7 +154,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Add text or an image across the pages you choose.",
     href: "/tools/watermark",
     group: "edit",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add one PDF.",
       "Set the text or image, size, opacity, colour and rotation.",
@@ -172,7 +172,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Clear the document info, XMP, Producer and Creator fields.",
     href: "/tools/remove-metadata",
     group: "edit",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add one PDF.",
       "Read the list of details found in the file.",

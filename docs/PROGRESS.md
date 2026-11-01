@@ -35,14 +35,14 @@ Finished: Sun Nov 1 16:04:50 CST 2026
 - [x] Tests for range parsing and both tools. Sun Nov 1 16:04:50 CST 2026
 
 ## P3 Page tools
-Started:
-Finished:
+Started: Sun Nov 1 16:04:50 CST 2026
+Finished: Sun Nov 1 16:20:53 CST 2026
 
-- [ ] Rotate.
-- [ ] Delete pages, including the refuse-all-pages case.
-- [ ] Page numbers.
-- [ ] Watermark.
-- [ ] Remove metadata, with a re-read assertion.
+- [x] Rotate. Sun Nov 1 16:20:53 CST 2026
+- [x] Delete pages, including the refuse-all-pages case. Sun Nov 1 16:20:53 CST 2026
+- [x] Page numbers. Sun Nov 1 16:20:53 CST 2026
+- [x] Watermark. Sun Nov 1 16:20:53 CST 2026
+- [x] Remove metadata, with a re-read assertion. Sun Nov 1 16:20:53 CST 2026
 
 ## P4 Conversions
 Started:

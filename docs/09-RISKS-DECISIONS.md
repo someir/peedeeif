@@ -21,6 +21,8 @@ See the end of `02-TRD.md`.
 ## Autonomous decisions
 - A-001: P0 installs no new packages. jsdom and Testing Library are already exact-pinned, and fflate and Playwright are not needed until a later phase.
 - A-002: Page thumbnails are image URLs passed into PageGrid. pdfjs draws those URLs when the page tools land, so the grid stays testable without a browser canvas.
+- A-003: Page previews use pdfjs on the main thread (`disableWorkerRendering`) and a worker script resolved from the pdfjs package. If preview drawing fails, the page grid still lists page numbers and the tool still runs.
+- A-004: A watermark image must be PNG or JPG, because those embed directly. Other image types get a plain refusal. Text that Helvetica cannot draw is rendered to a canvas PNG in the browser and embedded.
 
 ## Dev-tooling audit
 Recorded at the start of the unattended run: 19 advisories, all dev tooling. Re-check in P11.
