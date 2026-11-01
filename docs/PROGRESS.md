@@ -96,12 +96,12 @@ Finished: Sun Nov 1 17:17:52 CST 2026
 - [x] Demo bare repos and mocked live gateway.
 
 ## P10 Landing page and polish
-Started:
-Finished:
+Started: Sun Nov 1 17:17:52 CST 2026
+Finished: Sun Nov 1 17:24:17 CST 2026
 
-- [ ] Landing page.
-- [ ] Metadata, sitemap, robots, icons, 404, error, loading, empty states.
-- [ ] Accessibility sweep.
+- [x] Landing page.
+- [x] Metadata, sitemap, robots, icons, 404, error, loading, empty states.
+- [x] Accessibility sweep.
 
 ## P11 Hardening
 Started:

@@ -58,7 +58,7 @@ export function FileDropzone({
   return (
     <div className="flex flex-col gap-2">
       <div
-        {...getRootProps()}
+        {...getRootProps({ "aria-label": accept === "pdf" ? "Add PDF files" : "Add image files" })}
         className={`flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border bg-card px-4 py-8 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${isDragActive ? "border-primary bg-muted" : ""}`}
       >
         <input {...getInputProps()} />

@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
-
 import { SplitWorkspace } from "@/components/tools/split-workspace";
 import { ToolShell } from "@/components/tools/tool-shell";
 import { getTool } from "@/lib/constants";
+import { toolMetadata } from "@/lib/tool-metadata";
 
-export const metadata: Metadata = { title: "Split PDF" };
+export const metadata = toolMetadata("split");
 
 export default function SplitPage() {
   return (

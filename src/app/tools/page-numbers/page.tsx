@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
-
 import { PageNumbersWorkspace } from "@/components/tools/page-numbers-workspace";
 import { ToolShell } from "@/components/tools/tool-shell";
 import { getTool } from "@/lib/constants";
+import { toolMetadata } from "@/lib/tool-metadata";
 
-export const metadata: Metadata = { title: "Page numbers" };
+export const metadata = toolMetadata("page-numbers");
 
 export default function PageNumbersPage() {
   return (

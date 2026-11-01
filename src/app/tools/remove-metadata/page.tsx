@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
-
 import { MetadataWorkspace } from "@/components/tools/metadata-workspace";
 import { ToolShell } from "@/components/tools/tool-shell";
 import { getTool } from "@/lib/constants";
+import { toolMetadata } from "@/lib/tool-metadata";
 
-export const metadata: Metadata = { title: "Remove metadata" };
+export const metadata = toolMetadata("remove-metadata");
 
 export default function RemoveMetadataPage() {
   return (

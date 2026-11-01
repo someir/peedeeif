@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
-
 import { MergeWorkspace } from "@/components/tools/merge-workspace";
 import { ToolShell } from "@/components/tools/tool-shell";
 import { getTool } from "@/lib/constants";
+import { toolMetadata } from "@/lib/tool-metadata";
 
-export const metadata: Metadata = { title: "Merge PDF" };
+export const metadata = toolMetadata("merge");
 
 export default function MergePage() {
   return (

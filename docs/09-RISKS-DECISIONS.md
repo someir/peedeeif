@@ -27,6 +27,7 @@ See the end of `02-TRD.md`.
 - A-006: Compression spike. Keep text copies the pages into a new PDF with object streams and drops the info dictionary. That preserves selectable text. Smaller redraws each page as a JPEG with an in-repo encoder, because no image package is on the allow-list and jsdom has no canvas. The unit test feeds the fixture pixels in directly. A result that is not smaller is replaced with the original and the message "This file is already well compressed."
 - A-007: signature_pad is not on the dependency allow-list, so drawing uses a canvas and pointer events. Move and resize also have buttons. The mark is drawn into the page, not stored as a signature field.
 - A-008: A repository must be connected on the account page before a commit is accepted, so names stay limited to repos the user connected. The live GitHub client stays a mock because Octokit is not on the allow-list.
+- A-009: Sitemap and metadata use NEXT_PUBLIC_SITE_URL when it is an http(s) address, and http://localhost:3100 otherwise. No new package was added for icons; they are drawn with next/og.
 
 ## Dev-tooling audit
 Recorded at the start of the unattended run: 19 advisories, all dev tooling. Re-check in P11.

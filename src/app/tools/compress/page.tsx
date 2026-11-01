@@ -1,10 +1,9 @@
-import type { Metadata } from "next";
-
 import { CompressWorkspace } from "@/components/tools/compress-workspace";
 import { ToolShell } from "@/components/tools/tool-shell";
 import { getTool } from "@/lib/constants";
+import { toolMetadata } from "@/lib/tool-metadata";
 
-export const metadata: Metadata = { title: "Compress PDF" };
+export const metadata = toolMetadata("compress");
 
 export default function CompressPage() {
   return (
