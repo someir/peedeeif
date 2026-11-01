@@ -136,7 +136,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Place a visual signature on a page and download the PDF.",
     href: "/tools/sign",
     group: "edit",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add one PDF.",
       "Draw, type or upload a signature and place it on the page.",

@@ -60,12 +60,12 @@ Finished: Sun Nov 1 16:41:25 CST 2026
 - [x] Keep text and Smaller modes. Never return a larger file. Sun Nov 1 16:41:25 CST 2026
 
 ## P6 Sign
-Started:
-Finished:
+Started: Sun Nov 1 16:41:25 CST 2026
+Finished: Sun Nov 1 16:47:10 CST 2026
 
-- [ ] Draw, type and upload. Place, resize, flatten.
-- [ ] Visual-signature wording.
-- [ ] Embed tests.
+- [x] Draw, type and upload. Place, resize, flatten. Sun Nov 1 16:47:10 CST 2026
+- [x] Visual-signature wording. Sun Nov 1 16:47:10 CST 2026
+- [x] Embed tests. Sun Nov 1 16:47:10 CST 2026
 
 ## P7 Backend layer and demo mode
 Started:
