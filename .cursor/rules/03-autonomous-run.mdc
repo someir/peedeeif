@@ -1,0 +1,15 @@
+---
+description: Rules for the unattended build run. Overrides 'Cursor never commits' on one branch only.
+alwaysApply: true
+---
+
+# Autonomous run rules (take precedence over 00-isolation, 01-shell, 02-docs and project.mdc where they conflict)
+
+- The owner is away. Never ask questions. Never wait for approval. Use the defaults in docs/prompts/MASTER-BUILD.md.
+- Local git commits are ALLOWED, but ONLY on the branch build/local-v1.
+- Before every git command, run `git branch --show-current`. If it is not build/local-v1, run `git checkout build/local-v1`.
+- NEVER run: git push, git pull, git fetch, git remote (any change), git rebase, git reset --hard, git clean, git push --force, git checkout main, git branch -D.
+- Local tags named phase-N-done are allowed. Never push tags.
+- Stay inside /d/peedeeif/github. Do not read /d/peedeeif/tools or any other folder.
+- Never create, read or print real secrets. Only .env.example and .env.development (no secrets) may be committed.
+- Do not stop processes you did not start.
