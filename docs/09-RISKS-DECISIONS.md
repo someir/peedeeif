@@ -20,6 +20,7 @@ See the end of `02-TRD.md`.
 
 ## Autonomous decisions
 - A-001: P0 installs no new packages. jsdom and Testing Library are already exact-pinned, and fflate and Playwright are not needed until a later phase.
+- A-002: Page thumbnails are image URLs passed into PageGrid. pdfjs draws those URLs when the page tools land, so the grid stays testable without a browser canvas.
 
 ## Dev-tooling audit
 Recorded at the start of the unattended run: 19 advisories, all dev tooling. Re-check in P11.

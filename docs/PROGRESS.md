@@ -18,13 +18,13 @@ Finished: Sun Nov 1 15:49:03 CST 2026
 - [x] `npm run verify` passes, then commit and tag phase-0-done. Sun Nov 1 15:49:03 CST 2026
 
 ## P1 Foundation
-Started:
-Finished:
+Started: Sun Nov 1 15:49:03 CST 2026
+Finished: Sun Nov 1 15:58:31 CST 2026
 
-- [ ] Apply docs/04 tokens and fonts. Header, grouped tools menu, Sign in. Footer with Privacy, Terms and Open source.
-- [ ] Shared components: ToolShell, FileDropzone, FileList, PageGrid, ResultCard, ProgressBar, download helper, size formatter, safe file name, PDF loader, toasts.
-- [ ] Placeholder tool pages use ToolShell. Demo-mode banner when mode is demo.
-- [ ] Tests for helpers and FileDropzone limits.
+- [x] Apply docs/04 tokens and fonts. Header, grouped tools menu, Sign in. Footer with Privacy, Terms and Open source. Sun Nov 1 15:58:31 CST 2026
+- [x] Shared components: ToolShell, FileDropzone, FileList, PageGrid, ResultCard, ProgressBar, download helper, size formatter, safe file name, PDF loader, toasts. Sun Nov 1 15:58:31 CST 2026
+- [x] Placeholder tool pages use ToolShell. Demo-mode banner when mode is demo. Sun Nov 1 15:58:31 CST 2026
+- [x] Tests for helpers and FileDropzone limits. Sun Nov 1 15:58:31 CST 2026
 
 ## P2 Merge and Split
 Started:

@@ -1,10 +1,6 @@
 import Link from "next/link";
 
-const NAV_LINKS = [
-  { href: "/#tools", label: "Tools" },
-  { href: "/dashboard", label: "Dashboard" },
-  { href: "/login", label: "Sign in" },
-] as const;
+import { ToolsMenu } from "@/components/layout/tools-menu";
 
 export function SiteHeader() {
   return (
@@ -16,16 +12,20 @@ export function SiteHeader() {
         >
           peedeeif
         </Link>
-        <nav aria-label="Main" className="flex flex-wrap items-center gap-4">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="rounded-sm text-sm font-medium text-primary hover:text-primary-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav aria-label="Main" className="flex flex-wrap items-center gap-2">
+          <ToolsMenu />
+          <Link
+            href="/dashboard"
+            className="inline-flex min-h-11 items-center rounded-sm px-3 text-sm font-medium text-primary hover:text-primary-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            Dashboard
+          </Link>
+          <Link
+            href="/login"
+            className="inline-flex min-h-11 items-center rounded-sm px-3 text-sm font-medium text-primary hover:text-primary-hover hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            Sign in
+          </Link>
         </nav>
       </div>
     </header>
