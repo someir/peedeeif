@@ -46,7 +46,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Combine two or more PDFs into one file, in the order you choose.",
     href: "/tools/merge",
     group: "organize",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add two or more PDFs.",
       "Drag them into order, or use the move buttons.",
@@ -64,7 +64,7 @@ export const TOOLS: readonly Tool[] = [
     description: "Keep the pages you choose, or save every page as its own file.",
     href: "/tools/split",
     group: "organize",
-    ready: false,
+    ready: true,
     howItWorks: steps(
       "Add one PDF.",
       "Type ranges such as 1-3,5, pick every N pages, or save each page.",

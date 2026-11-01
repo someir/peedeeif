@@ -27,12 +27,12 @@ Finished: Sun Nov 1 15:58:31 CST 2026
 - [x] Tests for helpers and FileDropzone limits. Sun Nov 1 15:58:31 CST 2026
 
 ## P2 Merge and Split
-Started:
-Finished:
+Started: Sun Nov 1 15:58:31 CST 2026
+Finished: Sun Nov 1 16:04:50 CST 2026
 
-- [ ] Merge: multiple files, reorder, remove, combined size check, one PDF.
-- [ ] Split: ranges, every N pages, each page. Zip for many files.
-- [ ] Tests for range parsing and both tools.
+- [x] Merge: multiple files, reorder, remove, combined size check, one PDF. Sun Nov 1 16:04:50 CST 2026
+- [x] Split: ranges, every N pages, each page. Zip for many files. Sun Nov 1 16:04:50 CST 2026
+- [x] Tests for range parsing and both tools. Sun Nov 1 16:04:50 CST 2026
 
 ## P3 Page tools
 Started:
