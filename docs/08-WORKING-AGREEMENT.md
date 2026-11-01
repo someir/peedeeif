@@ -21,6 +21,13 @@
 - Cursor never commits or pushes. The owner runs those commands.
 - Never commit `.env*` (except `.env.example`), keys or `node_modules`.
 
+## Unattended local v1 run
+During the unattended run in `docs/prompts/MASTER-BUILD.md`, Cursor commits
+locally on branch `build/local-v1` and never pushes. That exception applies
+only to that branch and only until the run finishes. Local tags named
+`phase-N-done` are allowed and are not pushed. `.env.example` and
+`.env.development` (no secrets) may be committed. No other `.env` file may.
+
 ## Definition of done (every stage)
 1. `npm run typecheck`, `npm run lint`, `npm test` and `npm run build` pass.
 2. No `any` types, no suppression comments without a written reason.

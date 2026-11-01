@@ -1,0 +1,126 @@
+# peedeeif progress
+
+Timestamps are local time from `date`.
+
+## P0 Preflight and docs
+Started: Sun Nov 1 15:45:16 CST 2026
+Finished: Sun Nov 1 15:49:03 CST 2026
+
+- [x] Run bash scripts/verify-context.sh and git status. Sun Nov 1 15:45:16 CST 2026
+- [x] Commit prior uncommitted setup as "chore: autonomous run setup and dependency fixes". Sun Nov 1 15:45:16 CST 2026
+- [x] Create docs/PROGRESS.md and docs/BLOCKERS.md. Sun Nov 1 15:45:16 CST 2026
+- [x] Update docs/01-PRD.md to v1.1 with 19 features. Sun Nov 1 15:45:16 CST 2026
+- [x] Protect PDF and Unlock PDF marked Later. OCR, Word and HEIC stay out. Sun Nov 1 15:45:16 CST 2026
+- [x] Update docs/06-IMPLEMENTATION-PLAN.md to P0–P12. Sun Nov 1 15:45:16 CST 2026
+- [x] Amend docs/08-WORKING-AGREEMENT.md for local commits on build/local-v1. Sun Nov 1 15:45:16 CST 2026
+- [x] Add the autonomous decision log and the dev-tooling audit note to docs/09. Sun Nov 1 15:45:16 CST 2026
+- [x] Confirm jsdom component tests via a per-file @vitest-environment comment. Allow-list test packages already installed. Sun Nov 1 15:45:16 CST 2026
+- [x] `npm run verify` passes, then commit and tag phase-0-done. Sun Nov 1 15:49:03 CST 2026
+
+## P1 Foundation
+Started:
+Finished:
+
+- [ ] Apply docs/04 tokens and fonts. Header, grouped tools menu, Sign in. Footer with Privacy, Terms and Open source.
+- [ ] Shared components: ToolShell, FileDropzone, FileList, PageGrid, ResultCard, ProgressBar, download helper, size formatter, safe file name, PDF loader, toasts.
+- [ ] Placeholder tool pages use ToolShell. Demo-mode banner when mode is demo.
+- [ ] Tests for helpers and FileDropzone limits.
+
+## P2 Merge and Split
+Started:
+Finished:
+
+- [ ] Merge: multiple files, reorder, remove, combined size check, one PDF.
+- [ ] Split: ranges, every N pages, each page. Zip for many files.
+- [ ] Tests for range parsing and both tools.
+
+## P3 Page tools
+Started:
+Finished:
+
+- [ ] Rotate.
+- [ ] Delete pages, including the refuse-all-pages case.
+- [ ] Page numbers.
+- [ ] Watermark.
+- [ ] Remove metadata, with a re-read assertion.
+
+## P4 Conversions
+Started:
+Finished:
+
+- [ ] Image to PDF.
+- [ ] PDF to image.
+- [ ] PDF to text.
+
+## P5 Compress
+Started:
+Finished:
+
+- [ ] Spike recorded in docs/09.
+- [ ] Keep text and Smaller modes. Never return a larger file.
+
+## P6 Sign
+Started:
+Finished:
+
+- [ ] Draw, type and upload. Place, resize, flatten.
+- [ ] Visual-signature wording.
+- [ ] Embed tests.
+
+## P7 Backend layer and demo mode
+Started:
+Finished:
+
+- [ ] Env parsing, provider interfaces, demo and live implementations, encryption tests, upload target.
+- [ ] SQL migrations with RLS and storage policies.
+- [ ] Vitest assertion that every table enables RLS.
+- [ ] Cleanup route, vercel.json cron, CRON_SECRET in .env.example.
+
+## P8 Login and dashboard
+Started:
+Finished:
+
+- [ ] Login for demo and live. Session guard. Sign out.
+- [ ] Dashboard and account pages.
+- [ ] Save to my account from every tool result.
+- [ ] Tests for guards, demo document store and dashboard.
+
+## P9 GitHub commit, pull and versions
+Started:
+Finished:
+
+- [ ] Commit flow.
+- [ ] Pull flow.
+- [ ] Version list, download and use-this-version.
+- [ ] Conflict handling and 50 MB limit.
+- [ ] Demo bare repos and mocked live gateway.
+
+## P10 Landing page and polish
+Started:
+Finished:
+
+- [ ] Landing page.
+- [ ] Metadata, sitemap, robots, icons, 404, error, loading, empty states.
+- [ ] Accessibility sweep.
+
+## P11 Hardening
+Started:
+Finished:
+
+- [ ] Security headers and CSP.
+- [ ] Rate limiting, zod on routes, error boundaries.
+- [ ] Privacy, terms, open-source pages.
+- [ ] scripts/backup-db.sh.
+- [ ] docs/10-LAUNCH-CHECKLIST.md.
+- [ ] README rewrite.
+- [ ] npm audit recorded in docs/09.
+
+## P12 End-to-end QA and handover
+Started:
+Finished:
+
+- [ ] Playwright: one test per tool, plus login, save, delete, commit, pull, versions.
+- [ ] About 40 MB performance check recorded in docs/09.
+- [ ] npm run verify, e2e, npm audit --omit=dev, no ^ or ~ in package.json.
+- [ ] docs/12-LOCAL-TOUR.md.
+- [ ] docs/FINAL-REPORT.md.

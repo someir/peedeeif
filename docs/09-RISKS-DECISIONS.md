@@ -18,6 +18,12 @@
 ## Open decisions
 See the end of `02-TRD.md`.
 
+## Autonomous decisions
+- A-001: P0 installs no new packages. jsdom and Testing Library are already exact-pinned, and fflate and Playwright are not needed until a later phase.
+
+## Dev-tooling audit
+Recorded at the start of the unattended run: 19 advisories, all dev tooling. Re-check in P11.
+
 ## Risks
 | Risk | Likelihood | Impact | Response |
 |---|---|---|---|
