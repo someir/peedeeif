@@ -3,7 +3,8 @@
 import { useState } from "react";
 
 import { FileDropzone } from "@/components/tools/file-dropzone";
-import { askToCommit, askToSave, notifyError } from "@/components/tools/notify";
+import { askToCommit, notifyError } from "@/components/tools/notify";
+import { saveToAccount } from "@/components/tools/save-to-account";
 import { ResultCard } from "@/components/tools/result-card";
 import { useSinglePdf } from "@/components/tools/use-single-pdf";
 import { downloadBytes } from "@/lib/files/download";
@@ -113,7 +114,7 @@ export function PageNumbersWorkspace() {
           beforeBytes={result.before}
           afterBytes={result.bytes.byteLength}
           onDownload={() => downloadBytes(result.bytes, result.name, "application/pdf")}
-          onSave={askToSave}
+          onSave={() => void saveToAccount(result.name, result.bytes)}
           onCommit={askToCommit}
         />
       ) : null}

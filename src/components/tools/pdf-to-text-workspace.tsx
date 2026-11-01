@@ -3,7 +3,8 @@
 import { useState } from "react";
 
 import { FileDropzone } from "@/components/tools/file-dropzone";
-import { askToCommit, askToSave, notify, notifyError } from "@/components/tools/notify";
+import { askToCommit, notify, notifyError } from "@/components/tools/notify";
+import { saveToAccount } from "@/components/tools/save-to-account";
 import { ProgressBar } from "@/components/tools/progress-bar";
 import { ResultCard } from "@/components/tools/result-card";
 import { useSinglePdf } from "@/components/tools/use-single-pdf";
@@ -109,7 +110,7 @@ export function PdfToTextWorkspace() {
             beforeBytes={file.bytes.byteLength}
             afterBytes={bytes.byteLength}
             onDownload={() => downloadBytes(bytes, downloadName(file.name, "pdf-to-text", "txt"), "text/plain")}
-            onSave={askToSave}
+            onSave={() => void saveToAccount(downloadName(file.name, "pdf-to-text", "txt"), bytes)}
             onCommit={askToCommit}
           />
         </>

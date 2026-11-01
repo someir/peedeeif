@@ -5,6 +5,7 @@ import { useState } from "react";
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { FileList, type ListedFile } from "@/components/tools/file-list";
 import { notify } from "@/components/tools/notify";
+import { saveToAccount } from "@/components/tools/save-to-account";
 import { ResultCard } from "@/components/tools/result-card";
 import { downloadBytes } from "@/lib/files/download";
 import { outputName } from "@/lib/files/safe-name";
@@ -99,7 +100,7 @@ export function MergeWorkspace() {
           beforeBytes={result.before}
           afterBytes={result.bytes.byteLength}
           onDownload={() => downloadBytes(result.bytes, result.name, "application/pdf")}
-          onSave={() => notify("Sign in to save this file. Saving uploads it, and only after you confirm.")}
+          onSave={() => void saveToAccount(result.name, result.bytes)}
           onCommit={() => notify("Sign in to commit this file. Committing uploads it, and only after you confirm.")}
         />
       ) : null}

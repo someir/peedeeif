@@ -4,6 +4,7 @@ import { useState } from "react";
 
 import { FileDropzone } from "@/components/tools/file-dropzone";
 import { notify } from "@/components/tools/notify";
+import { saveToAccount } from "@/components/tools/save-to-account";
 import { ResultCard } from "@/components/tools/result-card";
 import { downloadBytes } from "@/lib/files/download";
 import { loadPdf } from "@/lib/pdf/load";
@@ -146,7 +147,7 @@ export function SplitWorkspace() {
           beforeBytes={bytes?.byteLength ?? 0}
           afterBytes={result.bytes.byteLength}
           onDownload={() => downloadBytes(result.bytes, result.name, result.mime)}
-          onSave={() => notify("Sign in to save this file. Saving uploads it, and only after you confirm.")}
+          onSave={() => void saveToAccount(result.name, result.bytes)}
           onCommit={() => notify("Sign in to commit this file. Committing uploads it, and only after you confirm.")}
         />
       ) : null}

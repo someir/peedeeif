@@ -77,13 +77,13 @@ Finished: Sun Nov 1 16:55:35 CST 2026
 - [x] Cleanup route, vercel.json cron, CRON_SECRET in .env.example. Sun Nov 1 16:55:35 CST 2026
 
 ## P8 Login and dashboard
-Started:
-Finished:
+Started: Sun Nov 1 16:55:35 CST 2026
+Finished: Sun Nov 1 17:05:26 CST 2026
 
-- [ ] Login for demo and live. Session guard. Sign out.
-- [ ] Dashboard and account pages.
-- [ ] Save to my account from every tool result.
-- [ ] Tests for guards, demo document store and dashboard.
+- [x] Login for demo and live. Session guard. Sign out. Sun Nov 1 17:05:26 CST 2026
+- [x] Dashboard and account pages. Sun Nov 1 17:05:26 CST 2026
+- [x] Save to my account from every tool result. Sun Nov 1 17:05:26 CST 2026
+- [x] Tests for guards, demo document store and dashboard. Sun Nov 1 17:05:26 CST 2026
 
 ## P9 GitHub commit, pull and versions
 Started:

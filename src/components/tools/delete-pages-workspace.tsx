@@ -3,7 +3,8 @@
 import { useState } from "react";
 
 import { FileDropzone } from "@/components/tools/file-dropzone";
-import { askToCommit, askToSave } from "@/components/tools/notify";
+import { askToCommit } from "@/components/tools/notify";
+import { saveToAccount } from "@/components/tools/save-to-account";
 import { PageGrid } from "@/components/tools/page-grid";
 import { ProgressBar } from "@/components/tools/progress-bar";
 import { ResultCard } from "@/components/tools/result-card";
@@ -114,7 +115,7 @@ export function DeletePagesWorkspace() {
           beforeBytes={result.before}
           afterBytes={result.bytes.byteLength}
           onDownload={() => downloadBytes(result.bytes, result.name, "application/pdf")}
-          onSave={askToSave}
+          onSave={() => void saveToAccount(result.name, result.bytes)}
           onCommit={askToCommit}
         />
       ) : null}

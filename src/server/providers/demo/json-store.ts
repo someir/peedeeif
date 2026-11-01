@@ -11,8 +11,6 @@ interface DemoData {
   history: HistoryEntry[];
 }
 
-const EMPTY: DemoData = { documents: [], history: [] };
-
 async function readData(root: string): Promise<DemoData> {
   try {
     const raw = await readFile(path.join(root, "db.json"), "utf8");
@@ -123,4 +121,32 @@ export function demoHistory(root: string): HistoryStore {
   };
 }
 
-export const emptyDemoData = EMPTY;
+export async function rememberUploaded(
+  root: string,
+  userId: string,
+  name: string,
+  storagePath: string,
+): Promise<SavedDocument> {
+  if (!storagePath.startsWith(`${userId}/`) || storagePath.includes("..")) {
+    throw new Error("That storage path is not allowed.");
+  }
+  const full = filePath(root, storagePath);
+  const bytes = new Uint8Array(await readFile(full));
+  const document: SavedDocument = {
+    id: randomUUID(),
+    userId,
+    name,
+    size: bytes.byteLength,
+    checksum: createHash("sha256").update(bytes).digest("hex"),
+    storagePath,
+    createdAt: new Date().toISOString(),
+  };
+  const data = await readData(root);
+  data.documents.push(document);
+  await writeData(root, data);
+  return document;
+}
+
+export function localDataRoot(): string {
+  return path.join(process.cwd(), ".local-data");
+}

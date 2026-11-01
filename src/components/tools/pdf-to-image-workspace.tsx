@@ -3,7 +3,8 @@
 import { useState } from "react";
 
 import { FileDropzone } from "@/components/tools/file-dropzone";
-import { askToCommit, askToSave, notifyError } from "@/components/tools/notify";
+import { askToCommit, notifyError } from "@/components/tools/notify";
+import { saveToAccount } from "@/components/tools/save-to-account";
 import { ProgressBar } from "@/components/tools/progress-bar";
 import { ResultCard } from "@/components/tools/result-card";
 import { useSinglePdf } from "@/components/tools/use-single-pdf";
@@ -142,7 +143,7 @@ export function PdfToImageWorkspace() {
           beforeBytes={result.before}
           afterBytes={result.bytes.byteLength}
           onDownload={() => downloadBytes(result.bytes, result.name, result.mime)}
-          onSave={askToSave}
+          onSave={() => void saveToAccount(result.name, result.bytes)}
           onCommit={askToCommit}
         />
       ) : null}
