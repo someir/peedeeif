@@ -28,9 +28,12 @@ See the end of `02-TRD.md`.
 - A-007: signature_pad is not on the dependency allow-list, so drawing uses a canvas and pointer events. Move and resize also have buttons. The mark is drawn into the page, not stored as a signature field.
 - A-008: A repository must be connected on the account page before a commit is accepted, so names stay limited to repos the user connected. The live GitHub client stays a mock because Octokit is not on the allow-list.
 - A-009: Sitemap and metadata use NEXT_PUBLIC_SITE_URL when it is an http(s) address, and http://localhost:3100 otherwise. No new package was added for icons; they are drawn with next/og.
+- A-010: The content security policy allows 'unsafe-inline' for scripts and styles because this Next app does not emit nonces. It allows blob: and data: for pdfjs workers and canvas images, and no external host. connect-src stays 'self' until the owner adds the Supabase origin at launch. API rate limits use an in-memory map, which is not shared across serverless instances.
 
 ## Dev-tooling audit
 Recorded at the start of the unattended run: 19 advisories, all dev tooling. Re-check in P11.
+
+P11 re-check: `npm audit --omit=dev` reports 0 vulnerabilities. `npm audit` reports 19 (2 low, 17 moderate), all in dev tooling (eslint, minimatch, shadcn). `npm audit fix --force` was not run.
 
 ## Risks
 | Risk | Likelihood | Impact | Response |

@@ -104,16 +104,16 @@ Finished: Sun Nov 1 17:24:17 CST 2026
 - [x] Accessibility sweep.
 
 ## P11 Hardening
-Started:
-Finished:
+Started: Sun Nov 1 17:24:17 CST 2026
+Finished: Sun Nov 1 17:31:05 CST 2026
 
-- [ ] Security headers and CSP.
-- [ ] Rate limiting, zod on routes, error boundaries.
-- [ ] Privacy, terms, open-source pages.
-- [ ] scripts/backup-db.sh.
-- [ ] docs/10-LAUNCH-CHECKLIST.md.
-- [ ] README rewrite.
-- [ ] npm audit recorded in docs/09.
+- [x] Security headers and CSP.
+- [x] Rate limiting, zod on routes, error boundaries.
+- [x] Privacy, terms, open-source pages.
+- [x] scripts/backup-db.sh.
+- [x] docs/10-LAUNCH-CHECKLIST.md.
+- [x] README rewrite.
+- [x] npm audit recorded in docs/09.
 
 ## P12 End-to-end QA and handover
 Started:
