@@ -1,0 +1,126 @@
+import { createHash, randomUUID } from "node:crypto";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+
+import { z } from "zod";
+
+import type { DocumentStore, HistoryEntry, HistoryStore, SavedDocument } from "@/server/providers/types";
+
+interface DemoData {
+  documents: SavedDocument[];
+  history: HistoryEntry[];
+}
+
+const EMPTY: DemoData = { documents: [], history: [] };
+
+async function readData(root: string): Promise<DemoData> {
+  try {
+    const raw = await readFile(path.join(root, "db.json"), "utf8");
+    const parsed = z
+      .object({
+        documents: z.array(z.custom<SavedDocument>()).default([]),
+        history: z.array(z.custom<HistoryEntry>()).default([]),
+      })
+      .parse(JSON.parse(raw));
+    return parsed;
+  } catch {
+    return { documents: [], history: [] };
+  }
+}
+
+async function writeData(root: string, data: DemoData): Promise<void> {
+  await mkdir(root, { recursive: true });
+  await writeFile(path.join(root, "db.json"), `${JSON.stringify(data, null, 2)}\n`, "utf8");
+}
+
+function filePath(root: string, storagePath: string): string {
+  if (storagePath.includes("..") || path.isAbsolute(storagePath)) {
+    throw new Error("That storage path is not allowed.");
+  }
+  return path.join(root, "files", storagePath);
+}
+
+export function demoDocuments(root: string): DocumentStore {
+  return {
+    async list(userId) {
+      const data = await readData(root);
+      return data.documents.filter((document) => document.userId === userId);
+    },
+    async save(userId, name, bytes) {
+      const id = randomUUID();
+      const storagePath = path.posix.join(userId, `${id}.pdf`);
+      const document: SavedDocument = {
+        id,
+        userId,
+        name,
+        size: bytes.byteLength,
+        checksum: createHash("sha256").update(bytes).digest("hex"),
+        storagePath,
+        createdAt: new Date().toISOString(),
+      };
+      await mkdir(path.dirname(filePath(root, storagePath)), { recursive: true });
+      await writeFile(filePath(root, storagePath), bytes);
+      const data = await readData(root);
+      data.documents.push(document);
+      await writeData(root, data);
+      return document;
+    },
+    async read(userId, id) {
+      const data = await readData(root);
+      const document = data.documents.find((item) => item.id === id && item.userId === userId);
+      if (!document) {
+        throw new Error("That document was not found.");
+      }
+      return new Uint8Array(await readFile(filePath(root, document.storagePath)));
+    },
+    async rename(userId, id, name) {
+      const data = await readData(root);
+      const document = data.documents.find((item) => item.id === id && item.userId === userId);
+      if (!document) {
+        throw new Error("That document was not found.");
+      }
+      document.name = name;
+      await writeData(root, data);
+    },
+    async delete(userId, id) {
+      const data = await readData(root);
+      const document = data.documents.find((item) => item.id === id && item.userId === userId);
+      if (!document) {
+        throw new Error("That document was not found.");
+      }
+      await rm(filePath(root, document.storagePath), { force: true });
+      data.documents = data.documents.filter((item) => item.id !== id);
+      await writeData(root, data);
+    },
+  };
+}
+
+export function demoHistory(root: string): HistoryStore {
+  return {
+    async list(userId) {
+      const data = await readData(root);
+      return data.history.filter((entry) => entry.userId === userId);
+    },
+    async add(userId, action, inputNames, documentId) {
+      const entry: HistoryEntry = {
+        id: randomUUID(),
+        userId,
+        action,
+        inputNames: [...inputNames],
+        documentId,
+        createdAt: new Date().toISOString(),
+      };
+      const data = await readData(root);
+      data.history.push(entry);
+      await writeData(root, data);
+      return entry;
+    },
+    async delete(userId, id) {
+      const data = await readData(root);
+      data.history = data.history.filter((entry) => !(entry.id === id && entry.userId === userId));
+      await writeData(root, data);
+    },
+  };
+}
+
+export const emptyDemoData = EMPTY;

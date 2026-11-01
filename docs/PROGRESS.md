@@ -68,13 +68,13 @@ Finished: Sun Nov 1 16:47:10 CST 2026
 - [x] Embed tests. Sun Nov 1 16:47:10 CST 2026
 
 ## P7 Backend layer and demo mode
-Started:
-Finished:
+Started: Sun Nov 1 16:47:10 CST 2026
+Finished: Sun Nov 1 16:55:35 CST 2026
 
-- [ ] Env parsing, provider interfaces, demo and live implementations, encryption tests, upload target.
-- [ ] SQL migrations with RLS and storage policies.
-- [ ] Vitest assertion that every table enables RLS.
-- [ ] Cleanup route, vercel.json cron, CRON_SECRET in .env.example.
+- [x] Env parsing, provider interfaces, demo and live implementations, encryption tests, upload target. Sun Nov 1 16:55:35 CST 2026
+- [x] SQL migrations with RLS and storage policies. Sun Nov 1 16:55:35 CST 2026
+- [x] Vitest assertion that every table enables RLS. Sun Nov 1 16:55:35 CST 2026
+- [x] Cleanup route, vercel.json cron, CRON_SECRET in .env.example. Sun Nov 1 16:55:35 CST 2026
 
 ## P8 Login and dashboard
 Started:
