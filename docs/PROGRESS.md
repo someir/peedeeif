@@ -116,11 +116,11 @@ Finished: Sun Nov 1 17:31:05 CST 2026
 - [x] npm audit recorded in docs/09.
 
 ## P12 End-to-end QA and handover
-Started:
-Finished:
+Started: Sun Nov 1 17:31:05 CST 2026
+Finished: Sun Nov 1 18:47:54 CST 2026
 
-- [ ] Playwright: one test per tool, plus login, save, delete, commit, pull, versions.
-- [ ] About 40 MB performance check recorded in docs/09.
-- [ ] npm run verify, e2e, npm audit --omit=dev, no ^ or ~ in package.json.
-- [ ] docs/12-LOCAL-TOUR.md.
-- [ ] docs/FINAL-REPORT.md.
+- [x] Playwright: one test per tool, plus login, save, delete, commit, pull, versions.
+- [x] About 40 MB performance check recorded in docs/09.
+- [x] npm run verify, e2e, npm audit --omit=dev, no ^ or ~ in package.json.
+- [x] docs/12-LOCAL-TOUR.md.
+- [x] docs/FINAL-REPORT.md.

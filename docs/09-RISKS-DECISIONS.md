@@ -29,11 +29,15 @@ See the end of `02-TRD.md`.
 - A-008: A repository must be connected on the account page before a commit is accepted, so names stay limited to repos the user connected. The live GitHub client stays a mock because Octokit is not on the allow-list.
 - A-009: Sitemap and metadata use NEXT_PUBLIC_SITE_URL when it is an http(s) address, and http://localhost:3100 otherwise. No new package was added for icons; they are drawn with next/og.
 - A-010: The content security policy allows 'unsafe-inline' for scripts and styles because this Next app does not emit nonces. It allows blob: and data: for pdfjs workers and canvas images, and no external host. connect-src stays 'self' until the owner adds the Supabase origin at launch. API rate limits use an in-memory map, which is not shared across serverless instances.
+- A-011: Development also allows 'unsafe-eval' because the Next dev server will not boot without it. Production does not. Browser tests use the dev server so demo mode can run. Demo mode is refused when NODE_ENV is production.
 
 ## Dev-tooling audit
 Recorded at the start of the unattended run: 19 advisories, all dev tooling. Re-check in P11.
 
 P11 re-check: `npm audit --omit=dev` reports 0 vulnerabilities. `npm audit` reports 19 (2 low, 17 moderate), all in dev tooling (eslint, minimatch, shadcn). `npm audit fix --force` was not run.
+
+## Large file check
+A one-page PDF with a 3600 by 3600 uncompressed image was 37.1 MB. Building it took 252 ms. Merging it with a one-page PDF took 297 ms and the result stayed 37.1 MB. Copying it again with object streams (the keep-text compress path) took 251 ms. The process RSS was 308.9 MB because those image bytes stay in memory, and the steps returned. The page is under the PDF-to-image caps (4096 px on an edge, 16 million pixels), so that tool will draw it instead of refusing. The browser suite already draws a normal page to PNG. No freeze showed up in these steps.
 
 ## Risks
 | Risk | Likelihood | Impact | Response |

@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 
 import { z } from "zod";
@@ -11,24 +11,34 @@ interface DemoData {
   history: HistoryEntry[];
 }
 
+const dataSchema = z.object({
+  documents: z.array(z.custom<SavedDocument>()).default([]),
+  history: z.array(z.custom<HistoryEntry>()).default([]),
+});
+
 async function readData(root: string): Promise<DemoData> {
-  try {
-    const raw = await readFile(path.join(root, "db.json"), "utf8");
-    const parsed = z
-      .object({
-        documents: z.array(z.custom<SavedDocument>()).default([]),
-        history: z.array(z.custom<HistoryEntry>()).default([]),
-      })
-      .parse(JSON.parse(raw));
-    return parsed;
-  } catch {
-    return { documents: [], history: [] };
+  const target = path.join(root, "db.json");
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      return dataSchema.parse(JSON.parse(await readFile(target, "utf8")));
+    } catch {
+      await new Promise((resolve) => setTimeout(resolve, 25));
+    }
   }
+  return { documents: [], history: [] };
 }
 
 async function writeData(root: string, data: DemoData): Promise<void> {
   await mkdir(root, { recursive: true });
-  await writeFile(path.join(root, "db.json"), `${JSON.stringify(data, null, 2)}\n`, "utf8");
+  const target = path.join(root, "db.json");
+  const temporary = path.join(root, `db.${randomUUID()}.tmp`);
+  await writeFile(temporary, `${JSON.stringify(data, null, 2)}\n`, "utf8");
+  try {
+    await rename(temporary, target);
+  } catch {
+    await rm(target, { force: true });
+    await rename(temporary, target);
+  }
 }
 
 function filePath(root: string, storagePath: string): string {
